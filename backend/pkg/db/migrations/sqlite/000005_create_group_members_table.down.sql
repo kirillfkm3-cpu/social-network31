@@ -1,0 +1,1 @@
+DROP TABLE group_members;DROP TABLE IF EXISTS group_members;

@@ -1,0 +1,1 @@
+DROP TABLE groups;DROP TABLE IF EXISTS groups;

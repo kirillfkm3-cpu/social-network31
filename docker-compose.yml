@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: social-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - db_data:/data
+      - ./backend/uploads:/app/uploads
+    environment:
+      - DB_PATH=/data/social_network.db
+    networks:
+      - social-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: social-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - social-net
+
+volumes:
+  db_data:
+
+networks:
+  social-net:
+    driver: bridge
